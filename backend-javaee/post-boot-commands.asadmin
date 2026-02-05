@@ -1,0 +1,3 @@
+create-jdbc-connection-pool --datasourceclassname com.mysql.cj.jdbc.MysqlDataSource --restype javax.sql.DataSource --property user=hotel_admin:password=Hotel@2024:serverName=mysql:port=3306:databaseName=hotel_booking:useSSL=false:allowPublicKeyRetrieval=true HotelBookingPool
+create-jdbc-resource --connectionpoolid HotelBookingPool jdbc/HotelBookingDS
+create-javamail-resource --mailhost sandbox.smtp.mailtrap.io --mailuser 9899f1a16275a6 --fromaddress noreply@hotelbooking.com --property mail.smtp.port=2525:mail.smtp.auth=true:mail.smtp.password=8cb208305328a7:mail.smtp.starttls.enable=true mail/HotelBooking

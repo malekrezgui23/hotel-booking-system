@@ -1,0 +1,51 @@
+@startuml Hotel Booking System - Booking Sequence Diagram
+
+actor User
+participant Frontend
+participant "BookingResource" as API
+participant "BookingService" as Service
+participant "PaymentService" as Payment
+participant "EmailService" as Email
+database Database
+
+User -> Frontend: Select room and fill form
+Frontend -> API: POST /api/bookings
+activate API
+
+API -> Service: createBooking()
+activate Service
+
+Service -> Database: Check availability
+Database --> Service: Available
+
+Service -> Database: Save booking
+Database --> Service: Booking created
+
+Service --> API: Booking
+deactivate Service
+
+API -> Payment: processPayment()
+activate Payment
+Payment -> Database: Save payment
+Payment --> API: Payment successful
+deactivate Payment
+
+API -> Service: confirmBooking()
+activate Service
+Service -> Database: Update status
+Service --> API: Confirmed
+deactivate Service
+
+API -> Email: sendConfirmation()
+activate Email
+Email -> Email: Generate QR code
+Email -> Email: Send email
+Email --> API: Email sent
+deactivate Email
+
+API --> Frontend: BookingResponse
+deactivate API
+
+Frontend --> User: Show confirmation
+
+@enduml

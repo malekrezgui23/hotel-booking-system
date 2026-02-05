@@ -1,0 +1,118 @@
+@startuml Hotel Booking System - Class Diagram
+
+' Core Entities
+class User {
+  - id: Long
+  - username: String
+  - email: String
+  - password: String
+  - firstName: String
+  - lastName: String
+}
+
+class Role {
+  - id: Long
+  - name: String
+}
+
+class Room {
+  - id: Long
+  - roomType: String
+  - roomPrice: Double
+  - numOfBeds: Integer
+  - numOfBaths: Integer
+}
+
+class Booking {
+  - id: Long
+  - checkInDate: LocalDate
+  - checkOutDate: LocalDate
+  - guestFullName: String
+  - guestEmail: String
+  - confirmationCode: String
+  - status: BookingStatus
+  - totalPrice: Double
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+class Payment {
+  - id: Long
+  - amount: Double
+  - status: PaymentStatus
+  - transactionId: String
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+' Service Layer
+class UserServiceBean <<EJB>> {
+  + createUser()
+  + findUserById()
+  + updateUser()
+}
+
+class RoomServiceBean <<EJB>> {
+  + createRoom()
+  + findAllRooms()
+  + findAvailableRooms()
+}
+
+class BookingServiceBean <<EJB>> {
+  + createBooking()
+  + findAllBookings()
+  + cancelBooking()
+  + confirmBooking()
+}
+
+class EmailServiceBean <<EJB>> {
+  + sendConfirmation()
+  + sendReminder()
+}
+
+' REST Layer
+class AuthResource <<REST>> {
+  + login()
+  + register()
+}
+
+class RoomResource <<REST>> {
+  + getAllRooms()
+  + addRoom()
+}
+
+class BookingResource <<REST>> {
+  + createBooking()
+  + getAllBookings()
+}
+
+' Relationships
+User "*" -- "*" Role
+User "1" -- "*" Booking
+Room "1" -- "*" Booking
+Booking "1" -- "1" Payment
+Booking -- BookingStatus
+Payment -- PaymentStatus
+
+' Service Dependencies
+UserServiceBean ..> User
+RoomServiceBean ..> Room
+BookingServiceBean ..> Booking
+EmailServiceBean ..> Booking
+
+' REST Dependencies
+AuthResource ..> UserServiceBean
+RoomResource ..> RoomServiceBean
+BookingResource ..> BookingServiceBean
+
+@enduml

@@ -1,0 +1,44 @@
+@startuml Hotel Booking System - Booking Activity Diagram
+
+start
+
+:User browses rooms;
+:User selects room;
+
+if (Logged in?) then (no)
+  :Login/Register;
+else (yes)
+endif
+
+:Fill booking form;
+note right
+  - Check-in/out dates
+  - Number of guests
+  - Guest details
+end note
+
+:Submit booking;
+
+if (Room available?) then (no)
+  :Show error message;
+  stop
+else (yes)
+endif
+
+:Process payment;
+
+if (Payment successful?) then (no)
+  :Show payment error;
+  stop
+else (yes)
+endif
+
+:Create booking;
+:Generate confirmation code;
+:Generate QR code;
+:Send confirmation email;
+:Show success message;
+
+stop
+
+@enduml

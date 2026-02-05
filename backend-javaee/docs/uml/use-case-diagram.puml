@@ -1,0 +1,45 @@
+@startuml Hotel Booking System - Use Case Diagram
+
+left to right direction
+
+actor "Guest" as guest
+actor "User" as user
+actor "Admin" as admin
+
+rectangle "Hotel Booking System" {
+  ' Guest actions
+  usecase "Browse Rooms" as UC1
+  usecase "Register" as UC2
+  usecase "Login" as UC3
+  
+  ' User actions
+  usecase "Make Booking" as UC4
+  usecase "View My Bookings" as UC5
+  usecase "Cancel Booking" as UC6
+  
+  ' Admin actions
+  usecase "Manage Rooms" as UC7
+  usecase "Manage Bookings" as UC8
+  usecase "View Analytics" as UC9
+}
+
+' Guest relationships
+guest --> UC1
+guest --> UC2
+guest --> UC3
+
+' User relationships
+user --> UC4
+user --> UC5
+user --> UC6
+
+' Admin relationships
+admin --> UC7
+admin --> UC8
+admin --> UC9
+
+' Inheritance
+user --|> guest
+admin --|> user
+
+@enduml

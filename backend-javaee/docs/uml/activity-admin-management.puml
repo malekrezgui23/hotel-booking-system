@@ -1,0 +1,57 @@
+@startuml Hotel Booking System - Admin Management Activity Diagram
+
+start
+
+:Admin logs in;
+
+if (Has admin role?) then (no)
+  :Show access denied;
+  stop
+else (yes)
+endif
+
+:Access admin dashboard;
+
+partition "Room Management" {
+  :View all rooms;
+  
+  fork
+    :Add new room;
+  fork again
+    :Edit room;
+  fork again
+    :Delete room;
+  end fork
+}
+
+partition "Booking Management" {
+  :View all bookings;
+  :Filter by status;
+  
+  switch (Action?)
+  case (Confirm)
+    :Set status = CONFIRMED;
+  case (Check-In)
+    :Set status = CHECKED_IN;
+  case (Check-Out)
+    :Set status = CHECKED_OUT;
+  case (Cancel)
+    :Set status = CANCELLED;
+  endswitch
+}
+
+partition "Analytics" {
+  fork
+    :View occupancy rate;
+  fork again
+    :View revenue stats;
+  fork again
+    :Export reports;
+  end fork
+}
+
+:Logout;
+
+stop
+
+@enduml

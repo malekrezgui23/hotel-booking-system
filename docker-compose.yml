@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: hotel-booking-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: hotel_booking
+      MYSQL_USER: hotel_admin
+      MYSQL_PASSWORD: Hotel@2024
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - hotel-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build: ./backend-javaee
+    container_name: hotel-booking-backend
+    ports:
+      - "8081:8080"
+      - "4848:4848"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=hotel_booking
+      - DB_USER=hotel_admin
+      - DB_PASSWORD=Hotel@2024
+    networks:
+      - hotel-network
+
+  frontend:
+    build: ./Hotel-Booking-application-using-ReactJS-and-SpringBoot/frontend/Hotel-booking-application
+    container_name: hotel-booking-frontend
+    platform: linux/amd64
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - hotel-network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: hotel-booking-phpmyadmin
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    depends_on:
+      - mysql
+    networks:
+      - hotel-network
+
+volumes:
+  mysql-data:
+
+networks:
+  hotel-network:
+    driver: bridge
